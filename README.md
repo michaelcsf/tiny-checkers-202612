@@ -1,9 +1,9 @@
-# Tiny engine starter: checkers
+# Tiny English Draughts engine
 
-A working entry to fork: `main.py` plays every game through the env and
-picks, among the legal moves, the capture that takes the most pieces,
-else a move that crowns a man. It is a template, not a contender.
-Replace its one-move choice with a real search.
+This standalone Python 3.13 entry searches a ghost-square bitboard using
+iterative deepening, alpha-beta pruning and a deterministic node allowance.
+It builds small endgame tables from the rules and plays forced moves directly.
+The entry point is the LZMA-compressed engine and its standard-library loader.
 
 ## The lifecycle
 
@@ -34,9 +34,9 @@ move is the squares its piece stands on in turn: `c3d4`, `a3c5e7`.
 
 ## The clock
 
-The env gives your engine 15 seconds of thinking a game, 360 for a
-trial of up to 24 games, kept on its side from serving a position to your
-move reaching it, and at most 10 seconds a move. Spend it as you like, but
+The env allows 360 seconds of thinking across a trial of up to 24 games,
+measured from serving a position until your move reaches it. The limit for
+one move is 10 seconds. Spend it as you like, but
 size the search by nodes or depth, never by `clock_left_ms`. Each game
 is against the house level your results so far point to; against the top
 levels you start a man or two men down (each game answer's `handicap`
